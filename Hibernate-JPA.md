@@ -1,4 +1,5 @@
-### EntityManager
+#### EntityManager vs CRUDRepository vs JPARepository
+* 
 
 #### Entity Class
 * Must be annotated with `@Entity`.
