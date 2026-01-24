@@ -1,3 +1,5 @@
+### [Spring Data JPA Documentation](https://docs.spring.io/spring-data/jpa/reference/jpa.html[text](url))
+
 #### EntityManager vs CRUDRepository vs JPARepository
 * EntityManager - Low-level (core JPA), manually injected using `@PersistenceContext` and used directly in code, maximum flexibility. Can use native SQL or complex JPQL
 * CRUDRepository - High-level (Spring Data), basic CRUD operations; Spring Data automatically generates the implementation at runtime based on the interface and method names; limited to method name-derived queries or simple @Query annotations
@@ -44,3 +46,5 @@ Be aware of potential issues when using `@Transactional`:
 
 #### Annotations for DAO
 * `@Repository` - sub annotation of `@Component` - Automatically registers the DAO implementation and provides translationof any JDBC-related exceptions (Checked JDBC exceptions will be converted to unchecked exceptions)
+
+
