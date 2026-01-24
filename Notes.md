@@ -1,8 +1,8 @@
 Welcome to the SpringBoot_Hibernate_Udemy wiki!
 
 # Links
-[Lombok](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Lombok)
-[Hibernate / JPA](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Hibernate-JPA)
+* [Lombok](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Lombok)
+* [Hibernate / JPA](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Hibernate-JPA)
 
 
 ## NOTES
