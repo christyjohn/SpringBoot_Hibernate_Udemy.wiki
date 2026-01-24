@@ -1,4 +1,4 @@
-### [Spring Data JPA Documentation](https://docs.spring.io/spring-data/jpa/reference/jpa.html[text](url))
+#### Read [Spring Data JPA Documentation](https://docs.spring.io/spring-data/jpa/reference/jpa.html[text](url)) for more.
 
 #### EntityManager vs CRUDRepository vs JPARepository
 * EntityManager - Low-level (core JPA), manually injected using `@PersistenceContext` and used directly in code, maximum flexibility. Can use native SQL or complex JPQL
