@@ -1,5 +1,9 @@
 Welcome to the SpringBoot_Hibernate_Udemy wiki!
 
+# Links
+[Hibernate / JPA](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Hibernate-JPA)
+
+
 ## NOTES
 
 #### Annotations
