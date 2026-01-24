@@ -7,10 +7,10 @@
 * Fields must be annotated with `@Column(name='<column_name>'), fields for primary fields should be annotated with `@id`.
 * Primary keys should be annotated with the strategy for creating the id. `@GeneratedValue(stratgy=GenerationType.IDENTITY)`. 
 * Prominent strategies are 
-       1. GenerationType.IDENTITY (This offloads the id creation strategy to the underlying DB engine)
-       2. GenerationType.AUTO (either identity column, sequence, or table, depending on the underlying DB)
-       3. GenerationType.SEQUENCE (using database sequence)
-       4. GenerationType.TABLE (use an underlying table to ensure uniqueness)
-       5. GenerationType.UUID(use a globally unique identifier (UUID) to ensure uniqueness)
+    * GenerationType.IDENTITY (This offloads the id creation strategy to the underlying DB engine)
+    * GenerationType.AUTO (either identity column, sequence, or table, depending on the underlying DB)
+    * GenerationType.SEQUENCE (using database sequence)
+    * GenerationType.TABLE (use an underlying table to ensure uniqueness)
+    * GenerationType.UUID(use a globally unique identifier (UUID) to ensure uniqueness)
 * If column name and field name are the same, it is optional to use `@Column`. (Not Recommended: Refactoring may create inconsistencies. The same is with table names.)
 * Fields in Beans like firstName should correspond to the column name of first_name in the table.
