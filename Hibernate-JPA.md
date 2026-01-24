@@ -18,3 +18,26 @@
     * You may create a custom strategy by creating an implementation of `org.hibernate.id.IdentifierGenerator` and overriding the `public Serializable generate(...)` method.
 * If column name and field name are the same, it is optional to use `@Column`. (Not Recommended: Refactoring may create inconsistencies. The same is with table names.)
 * Fields in Beans like firstName should correspond to the column name of first_name in the table.
+
+#### @Transactional
+The `@Transactional` annotation in Spring Boot is a powerful tool for declarative transaction management, ensuring that a series of database operations are treated as a single, atomic unit of work. 
+
+* **Key Concepts**
+    **ACID Properties**: It ensures data integrity by adhering to the ACID (Atomicity, Consistency, Isolation, Durability) principles.
+    **Automatic Rollback**: By default, the transaction automatically rolls back if an unchecked exception (like RuntimeException or Error) is thrown during the method execution. If the method completes successfully, the transaction is committed.
+    **AOP Implementation**: Spring uses Aspect-Oriented Programming (AOP) with proxies to implement this. When a method is called on an annotated bean from another bean, the proxy intercepts the call, starts a transaction, invokes the method, and then commits or rolls it back.
+
+* **Configuration Attributes**
+    The `@Transactional` annotation includes attributes to customize transaction behavior. 
+    * Key attributes include: 
+        * **propagation**: Controls how transaction boundaries interact, with common options like REQUIRED (join or create a transaction) and REQUIRES_NEW (start a new transaction).
+        * **isolation**: Sets the database isolation level to manage concurrent access.
+        * **readOnly**: Indicates read-only operations for potential performance optimizations.
+        * **rollbackFor / noRollbackFor**: Explicitly defines which exceptions trigger or prevent a transaction rollback.
+        * **timeout**: Specifies the maximum duration for a transaction. 
+
+* **Important Pitfalls**
+Be aware of potential issues when using `@Transactional`: 
+    * **Self-Invocation**: Calling a transactional method from within the same class will not engage transaction management due to the bypassed AOP proxy.
+    * **Method Visibility**: The annotation is typically effective only on public methods with Spring's default proxying.
+    * **Checked Exceptions**: By default, checked exceptions do not cause a rollback; this must be configured using rollbackFor
