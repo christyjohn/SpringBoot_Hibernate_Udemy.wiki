@@ -12,5 +12,6 @@
     * GenerationType.SEQUENCE (using database sequence)
     * GenerationType.TABLE (use an underlying table to ensure uniqueness)
     * GenerationType.UUID(use a globally unique identifier (UUID) to ensure uniqueness)
+    * You may create a custom strategy by creating an implementation of `org.hibernate.id.IdentifierGenerator` and overriding the `public Serializable generate(...)` method.
 * If column name and field name are the same, it is optional to use `@Column`. (Not Recommended: Refactoring may create inconsistencies. The same is with table names.)
 * Fields in Beans like firstName should correspond to the column name of first_name in the table.
