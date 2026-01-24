@@ -1,5 +1,7 @@
 #### EntityManager vs CRUDRepository vs JPARepository
-* 
+* EntityManager - Low-level (core JPA), manually injected using `@PersistenceContext` and used directly in code, maximum flexibility. Can use native SQL or complex JPQL
+* CRUDRepository - High-level (Spring Data), basic CRUD operations; Spring Data automatically generates the implementation at runtime based on the interface and method names; limited to method name-derived queries or simple @Query annotations
+* JPARepository - High-level (Spring Data), CRUD, plus sorting, pagination, and batch operations;  Spring Data automatically generates the implementation at runtime; More flexible than CrudRepository, supports JPA-specific features, and Query by Example.
 
 #### Entity Class
 * Must be annotated with `@Entity`.
