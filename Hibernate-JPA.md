@@ -47,10 +47,10 @@ Be aware of potential issues when using `@Transactional`:
 * application.properties - spring.jpa.hibernate.ddl-auto=PROPERTY-VALUE
     * PROPERTY-VALUE
         * none         - No action will be performed.
-        * create       - Database tables are dropped, followed by database tables creation.
-        * create-drop  - Database tables are dropped, followed by database tables creation. On application shutdown, drop the database tables. Useful for unit testing.
+        * create       - Database tables are dropped, followed by the creation of database tables.
+        * create-drop  - Database tables are dropped, followed by the creation of database tables. On application shutdown, drop the database tables. Useful for unit testing.
         * validate     - Validate the database tables' schema.    
-        * update       - Update the database tables' schema.
+        * update       - Update the database tables' schema. If you want to create tables once and keep the data. Be careful... only use for basic projects, as this will ALTER the schema on the latest code updates.
 #### Annotations for DAO
 * `@Repository` - sub annotation of `@Component` - Automatically registers the DAO implementation and provides translationof any JDBC-related exceptions (Checked JDBC exceptions will be converted to unchecked exceptions)
 
