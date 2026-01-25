@@ -12,7 +12,7 @@
 * text/html, text/plain
 * application/json, application/xml ...
 
-REST Methods
+#### REST Methods
 * Idempotent Methods - where multiple identical requests have the same intended effect on the server's resource state as a single request.
     * GET    - Retrieves data from a resource
     * HEAD   - Similar to GET, it retrieves only the header information.
