@@ -43,7 +43,14 @@ Be aware of potential issues when using `@Transactional`:
     * **Self-Invocation**: Calling a transactional method from within the same class will not engage transaction management due to the bypassed AOP proxy.
     * **Method Visibility**: The annotation is typically effective only on public methods with Spring's default proxying.
     * **Checked Exceptions**: By default, checked exceptions do not cause a rollback; this must be configured using rollbackFor
-
+#### Automatically create DB schema through code
+* application.properties - spring.jpa.hibernate.ddl-auto=PROPERTY-VALUE
+    * PROPERTY-VALUE
+        * none         - No action will be performed.
+        * create       - Database tables are dropped, followed by database tables creation.
+        * create-drop  - Database tables are dropped, followed by database tables creation. On application shutdown, drop the database tables. Useful for unit testing.
+        * validate     - Validate the database tables' schema.    
+        * update       - Update the database tables' schema.
 #### Annotations for DAO
 * `@Repository` - sub annotation of `@Component` - Automatically registers the DAO implementation and provides translationof any JDBC-related exceptions (Checked JDBC exceptions will be converted to unchecked exceptions)
 
