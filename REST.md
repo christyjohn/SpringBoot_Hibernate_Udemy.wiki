@@ -6,3 +6,4 @@
     * 401 - Authentication Required
     * 404 - File not Found
 * 500 - 599 - Server Error
+    * 500 - Internal Server Error
