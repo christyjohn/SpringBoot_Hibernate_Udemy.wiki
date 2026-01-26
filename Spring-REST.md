@@ -2,11 +2,11 @@
 
 * `@RestController`
 * `@RequestMapping(<path>)`
-    - *** usage *** - `@RequestMapping("/api/v1"` - Added to the Controller class.
+    - _usage  _- `@RequestMapping("/api/v1"` - Added to the Controller class.
 * `@GetMapping(<path>)`
-    - *** usage *** - `@GetMapping("/products")` - Added to methods.
+    - _usage_ - `@GetMapping("/products")` - Added to methods.
 * `@PathVariable`
-    - *** usage ***  
+    - _usage_ - 
         `@GetMapping("/products/{productId}")
         public Product getProduct(@PathVariable int productId) { 
          ... 
