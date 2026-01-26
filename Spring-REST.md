@@ -7,7 +7,7 @@
     - *** usage *** - `@GetMapping("/products")` - Added to methods.
 * `@PathVariable`
     - *** usage ***  
-        @GetMapping("/products/{productId}")
+        `@GetMapping("/products/{productId}")
         public Product getProduct(@PathVariable int productId) { 
          ... 
-        }
+        }`
