@@ -1,4 +1,4 @@
-#### Annotations ####
+### Annotations ###
 
 * `@RestController`
 * `@RequestMapping(<path>)`
@@ -12,4 +12,28 @@
          ... 
         }`
 
-#### Exception Handling ####
+### Exception Handling ###
+[ExceptionHandler](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html)
+[ControllerAdvice](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-advice.html)
+[Exception Handling in Spring MVC](https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc)
+
+#### `@ExceptionHandler` #### 
+The `@ExceptionHandler` annotation in Spring Boot is used to define methods that handle specific exceptions thrown by controller methods. It provides a flexible mechanism to return custom error responses (e.g., specific HTTP status codes and JSON bodies) instead of the default Spring Boot error page or generic 500 Internal Server Errors. 
+
+##### Usage Scenarios #####
+* **Controller-Level**: An `@ExceptionHandler` method defined within a `@Controller` or `@RestController` class will only handle exceptions thrown by request-handling methods within that same class.
+* **Global-Level**: When combined with the `@ControllerAdvice` (or `@RestControllerAdvice`) annotation on a separate class, `@ExceptionHandler` methods can handle exceptions thrown by any controller in the entire application. This is the recommended approach for consistent, centralized, and maintainable error handling. 
+
+##### Key Features ##### 
+* **Custom Responses** : An `@ExceptionHandler` method can return a `ResponseEntit`y object, allowing full control over the HTTP status code, headers, and response body.
+* **Specific Exception Handling**: The annotation takes the exception class as an argument (e.g., `@ExceptionHandler(ResourceNotFoundException.class))` to specify which exception type it handles. A single method can handle multiple exceptions by providing an array of exception classes.
+* **Flexible Method Signature**: Handler methods can accept various arguments, such as the exception object itself, `HttpServletRequest`, `WebRequest`, and `Locale`, to access contextual information.
+* **Separation of Concerns**: Using `@ExceptionHandler` (especially with `@ControllerAdvice`) separates error-handling logic from core business logic, keeping controller code clean.
+
+#### Key differences between `@ExceptionHandler` and `@ControllerAdvice` ####
+| Feature  | `@ExceptionHandler` | `@ControllerAdvice` |
+| :--- | :---: | ---: |
+| **Purpose** | Marks a method as an exception handler for specific exception types. | Marks a class as a global interceptor for controllers. |
+| **Scope** | **Local** to the controller in which it is defined, handling only exceptions thrown by that specific controller's methods. | **Global**, allowing its `@ExceptionHandler` methods to apply across the entire application's controllers. |
+| **Usage** | Used within a `@Controller` or `@RestController` class, or within a `@ControllerAdvice` class. | Used at the class level to centralize exception handling logic. |
+| **Code Duplication** | Can lead to repeated exception handling code across multiple controllers for the same exception type. | Promotes code reusability by defining a single handler for an exception that applies everywhere. |
