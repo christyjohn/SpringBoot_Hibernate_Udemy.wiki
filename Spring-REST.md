@@ -116,3 +116,6 @@ Add the following dependency to your POM. That's it.
 
 #### Potential Drawbacks ####
 A common concern with Spring Data REST is the potential for tight coupling between the database entities and the exposed API resources. In non-trivial applications, the optimal database schema may not align perfectly with the ideal public API design, leading to potential challenges when evolving either layer independently.
+
+** Note ** - If you want to customize the default features exported by Spring Data Rest, use `@RepositoryRestResource`.
+For example, to change the endpoint, use `@RepositoryRestResource(name='todolist')`. This now makes the endpoint to `http://localhost:8080/todolist`.
