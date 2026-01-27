@@ -109,7 +109,7 @@ Add the following dependency to your POM. That's it.
 
 #### Key Features and Benefits ####
 * **Automatic Endpoints**: By simply defining a Spring Data repository interface (e.g., one that extends `PagingAndSortingRepository` or `JpaRepository`), Spring Data REST automatically exposes RESTful endpoints for CRUD operations.
-* **Hypermedia Support (HATEOAS)**: It implements the HATEOAS principle by including links in the JSON responses (using the HAL format by default), allowing clients to discover related resources and functionality without needing a formal contract or interface document.
+* **Hypermedia Support (HATEOAS)**: It implements the HATEOAS principle by including links in the JSON responses (using the HAL (Hypertext Application Language) format by default), allowing clients to discover related resources and functionality without needing a formal contract or interface document.
 * **Minimal Code**: Developers can quickly create APIs and focus on business logic rather than writing repetitive controller and service layers.
 * **Paging and Sorting**: Built-in support for handling large datasets efficiently with query parameters for pagination (page, size) and sorting (sort).
 * **Customization and Integration**: While it offers auto-configuration, it is highly customizable, allowing developers to configure the base URI, adjust JSON output, integrate security, add custom query methods as "search" resources, and hook into request lifecycle events. 
