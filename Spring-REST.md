@@ -94,3 +94,18 @@ To understand the difference, you have to look at how they are nested:
 **Which one should you use?**
 * Use **CrudRepository** if you want to keep your code simple and independent of the persistence technology (e.g., if you might switch from SQL to NoSQL later).
 * Use **JpaRepository** (Most Common) if you are working with a relational database and want the full power of Spring Data JPA, including easy list returns and batch processing.
+
+### Spring Data REST ###
+[Spring Data Rest](https://spring.io/projects/spring-data-rest)
+
+**Spring Data REST** is a framework that automatically generates hypermedia-driven REST APIs for your application's domain model based on [Spring Data repositories](https://spring.io/projects/spring-data/). It significantly reduces the amount of boilerplate code required to create fully functional CRUD (Create, Read, Update, Delete) web services for various data stores, including JPA, MongoDB, and Cassandra. 
+
+#### Key Features and Benefits ####
+* **Automatic Endpoints**: By simply defining a Spring Data repository interface (e.g., one that extends `PagingAndSortingRepository` or `JpaRepository`), Spring Data REST automatically exposes RESTful endpoints for CRUD operations.
+* **Hypermedia Support (HATEOAS)**: It implements the HATEOAS principle by including links in the JSON responses (using the HAL format by default), allowing clients to discover related resources and functionality without needing a formal contract or interface document.
+* **Minimal Code**: Developers can quickly create APIs and focus on business logic rather than writing repetitive controller and service layers.
+* **Paging and Sorting**: Built-in support for handling large datasets efficiently with query parameters for pagination (page, size) and sorting (sort).
+* **Customization and Integration**: While it offers auto-configuration, it is highly customizable, allowing developers to configure the base URI, adjust JSON output, integrate security, add custom query methods as "search" resources, and hook into request lifecycle events. 
+
+#### Potential Drawbacks ####
+A common concern with Spring Data REST is the potential for tight coupling between the database entities and the exposed API resources. In non-trivial applications, the optimal database schema may not align perfectly with the ideal public API design, leading to potential challenges when evolving either layer independently.
