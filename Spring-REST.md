@@ -73,7 +73,7 @@ While `CrudRepository` handles the basics, `JpaRepository` adds these "power use
 #### Summary: The "Why" ####
 You use JpaRepository because it eliminates "Boilerplate" code. You stop writing repetitive DAO (Data Access Object) implementations and start focusing on your business logic.
 
-### **CrudRepository **vs **JpaRepository**
+### **CrudRepository ** vs **JpaRepository**
 
 #### The Hierarchy ####
 To understand the difference, you have to look at how they are nested:
