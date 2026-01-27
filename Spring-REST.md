@@ -11,7 +11,7 @@
         public Product getProduct(@PathVariable int productId) { 
          ... 
         }`
-* `@Service`
+* `@Service` - Apply `@Transactional` on service methods instead of the DAO methods. It is the service layer's responsibility to manage transactional boundaries.
 
 ### Exception Handling ###
 [ExceptionHandler](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html)
