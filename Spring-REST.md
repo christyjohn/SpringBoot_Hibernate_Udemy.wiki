@@ -37,3 +37,11 @@ The `@ExceptionHandler` annotation in Spring Boot is used to define methods that
 | **Scope** | **Local** to the controller in which it is defined, handling only exceptions thrown by that specific controller's methods. | **Global**, allowing its `@ExceptionHandler` methods to apply across the entire application's controllers. |
 | **Usage** | Used within a `@Controller` or `@RestController` class, or within a `@ControllerAdvice` class. | Used at the class level to centralize exception handling logic. |
 | **Code Duplication** | Can lead to repeated exception handling code across multiple controllers for the same exception type. | Promotes code reusability by defining a single handler for an exception that applies everywhere. |
+
+#### How they work together ####
+The typical and recommended approach in modern Spring applications is to use both annotations together for centralized and consistent exception handling. 
+1. You create a class and annotate it with `@ControllerAdvice` (or `@RestControllerAdvice` for REST APIs that automatically adds `@ResponseBody`).
+2. Inside this class, you define methods annotated with `@ExceptionHandler` to handle specific exceptions (e.g., `UserNotFoundException`, `IllegalArgumentException`) and return customized `ResponseEntity` objects with appropriate HTTP status codes and messages. 
+
+This combination ensures that when an exception occurs in any controller, Spring's `ExceptionHandlerExceptionResolver` finds the matching global handler method in the `@ControllerAdvice` class and executes it, providing a standardized and clean error response. 
+If a local `@ExceptionHandler` exists in the throwing controller, it will take precedence over the global one in the `@ControllerAdvice` class. 
