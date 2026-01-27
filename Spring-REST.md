@@ -84,8 +84,9 @@ To understand the difference, you have to look at how they are nested:
 * **JpaRepository**: The "Pro" version. It inherits everything above and adds JPA-specific methods (like flushing the persistence context or deleting records in batches).
 
 | **Feature** | **CrudRepository** | **JpaRepository** | 
+| :--- | :---: | ---: |
 | **Primary Focus** | Basic CRUD operations | JPA-specific tasks + CRUD + Paging |
-| **Pagination ** | No (requires manual setup) | Yes, built-in support |
+| **Pagination** | No (requires manual setup) | Yes, built-in support |
 | **Flushing** | No. | Yes (saveAndFlush()) |
 | **Batch Deletion** | No (deletes one by one) | Yes (deleteInBatch()) |
 | **Return Types** | Often returns Iterable | Often returns List (easier to work with) |
