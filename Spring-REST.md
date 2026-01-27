@@ -11,6 +11,7 @@
         public Product getProduct(@PathVariable int productId) { 
          ... 
         }`
+* `@Service`
 
 ### Exception Handling ###
 [ExceptionHandler](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html)
