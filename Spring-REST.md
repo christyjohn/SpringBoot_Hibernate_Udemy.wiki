@@ -98,6 +98,13 @@ To understand the difference, you have to look at how they are nested:
 ### Spring Data REST ###
 [Spring Data Rest](https://spring.io/projects/spring-data-rest)
 
+Add the following dependency to your POM. That's it.
+```
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-rest</artifactId>
+</dependency>
+```
 **Spring Data REST** is a framework that automatically generates hypermedia-driven REST APIs for your application's domain model based on [Spring Data repositories](https://spring.io/projects/spring-data/). It significantly reduces the amount of boilerplate code required to create fully functional CRUD (Create, Read, Update, Delete) web services for various data stores, including JPA, MongoDB, and Cassandra. 
 
 #### Key Features and Benefits ####
