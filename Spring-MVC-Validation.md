@@ -61,10 +61,11 @@ public class CustomerController {
     public String processForm(@Valid @ModelAttribute("customer") Customer theCustomer, 
                                 BindingResult theBindingResult) {
     
-    if (theBindingResult.hasErrors()) {
-        return "customer-form";
-    } else {
-        return "customer-confirmation";
+        if (theBindingResult.hasErrors()) {
+            return "customer-form";
+        } else {
+            return "customer-confirmation";
+        }
     }
 }
 ```
