@@ -70,4 +70,18 @@ public class CustomerController {
 }
 ```
 
-[**@ModelAttribute**](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Spring-MVC#model-attribute-anchor)
+* **Trim White space**
+```
+@InitBinder
+public void initBinder(WebDataBinder dataBinder) {
+    StringTrimmerEditor stringTrimmerEditor =new StringTrimmerEditor(true);
+    dataBinder.registerCustomEditor(String.class, stringTrimmerEditor);
+}
+```
+**@InitBinder** 
+- The @InitBinder annotation in Spring Boot (and general Spring MVC) identifies methods used to initialize the `WebDataBinder`, which customizes the data binding process for web request parameters. These methods are invoked before request handler methods are called. 
+- An @InitBinder method must be declared within a `@Controller` or `@ControllerAdvice` class and has a void return type. It typically accepts a `WebDataBinder` argument, which is used for the customization. 
+- It can be used as a preprocessor to modify incoming request data, such as trimming white spaces from all String inputs using `StringTrimmerEditor`. 
+
+**StringTrimmerEditor**
+- In Spring Boot, the StringTrimmerEditor is used to automatically trim whitespace from all String fields in data bound from web requests (like form submissions). It can also be configured to convert empty strings (after trimming) to null. 
