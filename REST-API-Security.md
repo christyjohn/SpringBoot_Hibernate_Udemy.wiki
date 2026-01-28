@@ -101,22 +101,23 @@ Preventing XSS requires a defense-in-depth approach, focusing on treating all us
 
 ```
 @Bean
+@Bean
 public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-	http.authorizeHttpRequest(configurer ->
-		configurer
-			.requestMatchers(HttpMethod.GET, "/api/tasklist").hasRole("EMPLOYEE");
-			.requestMatchers(HttpMethod.GET, "/api/tasklist/**").hasRole("EMPLOYEE");
-			.requestMatchers(HttpMethod.POST, "/api/tasklist").hasRole("MANAGER");
-			.requestMatchers(HttpMethod.PUT, "/api/tasklist").hasRole("MANAGER");
-			.requestMatchers(HttpMethod.DELETE, "/api/tasklist/**").hasRole("ADMIN")
+	http.authorizeHttpRequests(configurer ->
+			configurer
+					.requestMatchers(HttpMethod.GET, "/api/tasklist").hasRole("EMPLOYEE")
+					.requestMatchers(HttpMethod.GET, "/api/tasklist/**").hasRole("EMPLOYEE")
+					.requestMatchers(HttpMethod.POST, "/api/tasklist").hasRole("MANAGER")
+					.requestMatchers(HttpMethod.PUT, "/api/tasklist").hasRole("MANAGER")
+					.requestMatchers(HttpMethod.DELETE, "/api/tasklist/**").hasRole("ADMIN")
 	);
-	
+
 	// use Http Basic authentication
-	http.httpBasic(Customer.WithDefaults());
-	
+	http.httpBasic(Customizer.withDefaults());
+
 	// disable Cross Site Request Forgery (CSRF)
 	http.csrf(csrf -> csrf.disable());
-	
+
 	return http.build();
 }
 ```
