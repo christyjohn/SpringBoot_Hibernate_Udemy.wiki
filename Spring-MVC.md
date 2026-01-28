@@ -111,8 +111,8 @@ _“DispatcherServlet centralizes request handling and delegates to appropriate 
 * Sent back to the client
 
 ### Important classes and interfaces ###
-1️⃣ **HttpServletRequest**< br>
- HttpServletRequest is a low-level Servlet API object that represents the incoming HTTP request sent by the client.
+1️⃣ **HttpServletRequest**
+- HttpServletRequest is a low-level Servlet API object that represents the incoming HTTP request sent by the client.
 👉 It comes from Jakarta Servlet (Java EE), not Spring itself.
 
 It holds everything about the request:
@@ -360,5 +360,86 @@ Spring automatically:
     * Working with legacy filters
     * Getting client IP, session, or locale
 
-6️⃣ 
+6️⃣ **@ModelAttribute**
+- The `@ModelAttribute` annotation in Spring Boot is used to bind request parameters to a Java object (often called a form backing object or command object) and expose it to the web view (e.g., a Thymeleaf or JSP template). It can be used at both the method level and the method parameter level in a controller. 
+#### Usage at the Method Parameter Level ####
+When used as a method parameter in a request handler method (e.g., a method annotated with @GetMapping or @PostMapping), @ModelAttribute facilitates automatic data binding from the incoming HTTP request (form data, query parameters, etc.) to the properties of the specified object. 
+** Key functions**:
+* **Data Binding**: Spring automatically populates the object's fields using matching request parameter names.
+* **Model Exposure**: The object is automatically added to the Model, making it accessible in the view under a default or specified name.
+* **Instantiation**: If the object is not already in the model (e.g., from a previous session attribute), Spring instantiates it using its default constructor.
+#### Example ####
+```
+@PostMapping("/processForm")
+public String processForm(@ModelAttribute("student") Student student) {
+    // The 'student' object is automatically populated with form data
+    System.out.println("Student first name: " + student.getFirstName());
+    // ... further processing ...
+    return "form-details"; // returns the view name
+}
+```
+In the corresponding HTML form, the input fields should have names matching the properties of the Student class (e.g., firstName, lastName). 
+#### Usage at the Method Level ####
+When applied to a method within a `@Controller` or` @ControllerAdvice` class, the annotated method is executed before any request handler methods in that controller. 
+** Key functions: **
+* **Pre-population **: It is primarily used to pre-populate the Model with common reference data (like lists for dropdown menus, default objects, etc.) that may be needed by multiple handler methods or views.
+* **Global Access**: The data returned by this method is added to the Model and is available to all request handling methods within that controller. 
+#### Example ####
+```
+@ModelAttribute("cities")
+public List<String> getCitiesList() {
+    return Arrays.asList("Bengaluru", "Hyderabad", "Mumbai");
+}
 
+@GetMapping("/showForm")
+public String showForm(Model model) {
+    // The "cities" attribute is already in the model due to the method above
+    model.addAttribute("student", new Student());
+    return "form";
+}
+```
+**@ModelAttribute vs. @RequestBody**
+- A key distinction in Spring is between @ModelAttribute and @RequestBody: 
+**@ModelAttribute**: Binds data from key-value pairs in the request parameters (form data or query parameters). It is typically used in traditional Spring MVC applications for handling HTML form submissions.
+**@RequestBody**: Binds the entire HTTP request body (usually in formats like JSON or XML) to a Java object. It is commonly used in REST APIs where the client sends structured data in the request payload. 
+
+7️⃣ **BindingResult**
+* Holds binding + validation errors
+* Created by Spring during data binding
+* Associated with one specific model attribute
+`BindingResult` **must immediately follow** `@ModelAttribute` in a way that’s intuitive, internal because Spring binds validation errors to the method parameter that directly precedes `BindingResult`; otherwise it throws an exception instead of giving you access to the errors.
+#### usage ####
+```
+@PostMapping("/users")
+public String create(
+        @Valid @ModelAttribute User user,
+        BindingResult result,
+        Model model) {
+
+    if (result.hasErrors()) {
+        return "form";
+    }
+    return "success";
+}
+```
+#### wrong usage ####
+```
+@PostMapping("/users")
+public String create(
+        @Valid @ModelAttribute User user,
+        Model model,
+        BindingResult result) {   // ❌ wrong place
+}
+```
+💥 Result: `MethodArgumentNotValidException`
+
+**One BindingResult per Model Attribute**
+- This is also valid
+```
+public String create(
+        @Valid @ModelAttribute User user,
+        BindingResult userResult,
+        @ModelAttribute Address address,
+        BindingResult addressResult) {
+}
+```
