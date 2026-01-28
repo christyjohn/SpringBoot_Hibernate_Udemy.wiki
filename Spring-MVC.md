@@ -360,7 +360,7 @@ Spring automatically:
     * Working with legacy filters
     * Getting client IP, session, or locale
 
-6️⃣ <a id="model-attribute-anchor">**@ModelAttribute** </a>
+6️⃣ **@ModelAttribute**
 - The `@ModelAttribute` annotation in Spring Boot is used to bind request parameters to a Java object (often called a form backing object or command object) and expose it to the web view (e.g., a Thymeleaf or JSP template). It can be used at both the method level and the method parameter level in a controller. 
 #### Usage at the Method Parameter Level ####
 When used as a method parameter in a request handler method (e.g., a method annotated with @GetMapping or @PostMapping), @ModelAttribute facilitates automatic data binding from the incoming HTTP request (form data, query parameters, etc.) to the properties of the specified object. 
