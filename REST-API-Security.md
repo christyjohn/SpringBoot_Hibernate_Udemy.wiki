@@ -52,6 +52,16 @@ public class DemoSecurityConfig {
 }
 ```
 
+### UserDetailsManager ###
+An extension of the [UserDetailsService](https://docs.spring.io/spring-security/site/docs/4.0.x/apidocs/org/springframework/security/core/userdetails/UserDetailsService.html) which provides the ability to create new users and update existing ones.
+We use this to get the data from the DB instead of hard coding as above.
+```
+@Bean
+public UserDetailsManager userDetailsManager(DataSource dataSource) {
+    return new JdbcUserDetailsManager(dataSource);
+}
+```
+
 #### Cross-Site Request Forgery (CSRF) ####
 CSRF or XSRF is a web security vulnerability that tricks a logged-in user's browser into executing unwanted actions on a trusted website, such as changing passwords or transferring funds. It exploits the trust a site has in a user's browser, which automatically includes authentication cookies with requests.
 ##### Key Aspects of CSRF: #####
@@ -122,3 +132,5 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 	return http.build();
 }
 ```
+
+#### Using the DB to store credentials ####
