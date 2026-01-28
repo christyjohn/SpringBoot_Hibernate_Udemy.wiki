@@ -109,3 +109,89 @@ _“DispatcherServlet centralizes request handling and delegates to appropriate 
     * HTML page
     * JSON / XML
 * Sent back to the client
+
+### Important classes and interfaces ###
+1️⃣ **HttpServletRequest**< br>
+ HttpServletRequest is a low-level Servlet API object that represents the incoming HTTP request sent by the client.
+👉 It comes from Jakarta Servlet (Java EE), not Spring itself.
+
+It holds everything about the request:
+* Request parameters (?id=10)
+* Headers (Authorization, User-Agent)
+* Cookies
+* HTTP method (GET, POST)
+* URL / URI
+* Session data
+* Request body (raw input stream)
+
+#### Common Usage ####
+```
+@GetMapping("/users")
+public String getUser(HttpServletRequest request) {
+    String userId = request.getParameter("id");
+    String token = request.getHeader("Authorization");
+    return "user";
+}
+```
+Typical use cases
+
+✅ Accessing headers
+✅ Reading request metadata
+✅ Working with sessions
+✅ Legacy or low-level control
+
+**Why Spring discourages heavy use**
+* Tightly couples your code to Servlet API
+* Harder to test
+* Verbose and imperative
+*Breaks clean MVC separation
+
+💡 Spring prefers declarative alternatives like:
+```
+@RequestParam
+@PathVariable
+@RequestHeader
+@CookieValue
+```
+2️⃣ **Model** <br>
+Model is a Spring MVC abstraction used to pass data from Controller → View.
+👉 It is not part of the Servlet API.
+
+**What it contains**
+* Key–value pairs
+* Data meant only for rendering the response
+* No request metadata
+#### Common usage ####
+```
+@GetMapping("/users")
+public String getUser(Model model) {
+    model.addAttribute("name", "Christy");
+    model.addAttribute("role", "Lead Engineer");
+    return "profile";
+}
+```
+In the view (Thymeleaf):
+```
+<p th:text="${name}"></p>
+<p th:text="${role}"></p>
+```
+**Typical use cases**
+✅ Sending data to JSP / Thymeleaf
+✅ MVC-based web applications
+✅ Clean separation of concerns
+**What Model is NOT**
+❌ It does not read request headers
+❌ It does not manage sessions
+❌ It does not contain HTTP info
+
+**Key Differences**
+
+| Aspect | HttpServletRequest | Model |
+|:--- | :---: | ---:|
+| **Layer** | Servlet / Web container | Spring MVC |
+| **Purpose** | Read incoming request | Send data to View |
+| **Direction** | Client → Server | Controller → View |
+| **Contains** | Headers, params, session | View attributes only |
+| **Coupling** | Tightly coupled to Servlet API | Framework abstraction |
+| **Testability** | Harder | Easy |
+| **REST usage** | Common | ❌ Not used |
