@@ -11,4 +11,24 @@ Add the CSS file under resources/static folder. You can add additional folders l
 `<link rel="stylesheet" th:href="@{/css/demo.css}" />`
 #### Form ####
 * **Action** - `<form th:action='@{/processStudentForm}" th:object="${student}" method="POST">` - `student` is the Model name.
-* **Text Field** - <input type="text" th:field="*{firstName}" />` - firstName is the property of student. `*{firstName} is short for `{student.firstName}`. When form is loaded it will read student from model and call `student.getFirstName()`.
+* **Text Field** - <input type="text" th:field="*{firstName}" />` - firstName is the property of student. `*{firstName} is short for `{student.firstName}`. When form is loaded it will read student from model and call `student.getFirstName()`. When form is submitted, Spring MVC will create a new `Student` instance and add to the model, then call `student.setFirstName()`.
+* **Drop Down List**   
+```
+<select th:field="*{country}" > 
+    <option th:each="tempCountry : ${countries}" th:value="${tempCountry}" th:text="${tempCountry}" />
+</select>
+```
+* **Radio Button**
+```
+<input type="radio" th:field="*{favoriteLanguage}"
+                        th:each="tempLang : ${languages}"
+                        th:value="${tempLang}"
+                        th:text="${tempLang}" />
+```
+* **Checkbox**
+```
+<input type="checkbox" th:field="*{favoriteSystems}"
+                           th:each="tempSystem : ${systems}"
+                           th:value="${tempSystem}"
+                           th:text="${tempSystem}" />
+```
