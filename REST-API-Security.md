@@ -52,3 +52,40 @@ public class DemoSecurityConfig {
 }
 ```
 
+#### Cross-Site Request Forgery (CSRF) ####
+CSRF or XSRF is a web security vulnerability that tricks a logged-in user's browser into executing unwanted actions on a trusted website, such as changing passwords or transferring funds. It exploits the trust a site has in a user's browser, which automatically includes authentication cookies with requests.
+##### Key Aspects of CSRF: #####
+* **Mechanism** : An attacker creates a malicious, state-changing request (e.g., hidden forms, `<img src="...">` tags) on a different site, which the victim’s browser submits automatically.
+* **Requirements**: The attack works if the user has an active session, the site relies only on cookies for authentication, and the request parameters are predictable.
+* **Impact**: Attackers can force actions like changing email addresses, modifying passwords, or making purchases.
+* **Difference from XSS**: While Cross-Site Scripting (XSS) exploits the trust a user has in a site, CSRF exploits the trust a site has in a user's browser.
+
+##### Common Mitigation Techniques: #####
+* **Anti-CSRF Tokens** : Using unique, secret, and unpredictable tokens (nonces) for each state-changing request.
+* **SameSite Cookie Attribute**: Setting cookies to `SameSite=Strict` or `SameSite=Lax` ensures browsers do not send cookies with cross-site requests.
+* **Referer/Origin Header Validation**: Checking that the HTTP request originated from the expected, trusted domain.
+* **Re-authentication**: Requiring users to re-enter passwords or provide additional verification for sensitive actions.
+
+#### Cross-site scripting (XSS) ####
+Cross-site scripting (XSS) is a web security vulnerability that allows an attacker to inject malicious client-side scripts (typically JavaScript) into web pages viewed by other users. The user's browser executes the malicious script because it appears to come from a trusted source, enabling the attacker to compromise the user's interaction with the application. 
+
+##### How XSS Attacks Work #####
+XSS attacks occur when a web application uses unvalidated or unencoded user input in its output. The malicious script can then: 
+* **Steal sensitive data** like cookies, session tokens, and login credentials, allowing the attacker to impersonate the user.
+* **Perform actions** on behalf of the user, potentially with elevated privileges if the victim is an administrator.
+* **Modify page content** (virtual defacement) or redirect the user to malicious websites.
+* **Access sensitive APIs** like geolocation, microphone, and webcam, often through social engineering to gain user permission. 
+
+##### Types of XSS Attacks #####
+There are three primary types of XSS attacks:
+* **Reflected XSS (Non-Persistent)**: The malicious script is part of the HTTP request and is immediately "reflected" back in the server's response (e.g., in a search result or error message). The attacker typically uses social engineering (like a malicious link in an email) to trick a victim into clicking a URL containing the payload.
+* **Stored XSS (Persistent)**: The most damaging type, where the malicious payload is permanently stored on the target server (e.g., in a database, comment field, or forum post). The script is then served to any user who views the compromised page, without the need for an external delivery mechanism.
+* **DOM-based XSS**: The vulnerability exists entirely within client-side code that processes data from an untrusted source (like the URL fragment) in an unsafe way, usually by writing it back to the Document Object Model (DOM). The malicious data may never even reach the server, making it difficult to detect with server-side tools like Web Application Firewalls (WAFs). 
+
+##### Prevention and Mitigation #####
+Preventing XSS requires a defense-in-depth approach, focusing on treating all user input as untrusted. 
+* **Output Encoding**: The most effective defense. Encode all user-controllable data based on the context where it will be placed in the HTML output (e.g., HTML body, attribute, JavaScript, CSS, or URL context) to ensure the browser treats it as data, not executable code.
+* **Input Validation**: Filter input as strictly as possible upon arrival, allowing only expected or valid data formats.
+* **HTML Sanitization**: If rich HTML content is necessary (e.g., in a comment section), use a reputable library like DOMPurify to safely parse and clean the HTML, removing any unsafe elements or attributes.
+* **Content Security Policy (CSP)**: Implement a robust Content Security Policy (CSP) as a final layer of defense. CSP is an HTTP header that restricts the dynamic resources (scripts, styles, etc.) the browser is allowed to load, which can block XSS attacks even if a vulnerability exists.
+* **Secure Cookies**: Set the HttpOnly flag on cookies to prevent client-side JavaScript from accessing them, which mitigates the impact of session hijacking.
