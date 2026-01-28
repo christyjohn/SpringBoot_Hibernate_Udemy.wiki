@@ -112,7 +112,7 @@ _“DispatcherServlet centralizes request handling and delegates to appropriate 
 
 ### Important classes and interfaces ###
 1️⃣ **HttpServletRequest**
-- HttpServletRequest is a low-level Servlet API object that represents the incoming HTTP request sent by the client.
+* HttpServletRequest is a low-level Servlet API object that represents the incoming HTTP request sent by the client.
 👉 It comes from Jakarta Servlet (Java EE), not Spring itself.
 
 It holds everything about the request:
@@ -135,10 +135,10 @@ public String getUser(HttpServletRequest request) {
 ```
 Typical use cases
 
-✅ Accessing headers
-✅ Reading request metadata
-✅ Working with sessions
-✅ Legacy or low-level control
+* ✅ Accessing headers
+* ✅ Reading request metadata
+* ✅ Working with sessions
+* ✅ Legacy or low-level control
 
 **Why Spring discourages heavy use**
 * Tightly couples your code to Servlet API
@@ -154,7 +154,7 @@ Typical use cases
 @CookieValue
 ```
 2️⃣ **Model** 
- - Model is a Spring MVC abstraction used to pass data from Controller → View.
+ * Model is a Spring MVC abstraction used to pass data from Controller → View.
 👉 It is not part of the Servlet API.
 
 **What it contains**
@@ -176,13 +176,13 @@ In the view (Thymeleaf):
 <p th:text="${role}"></p>
 ```
 **Typical use cases**
-✅ Sending data to JSP / Thymeleaf
-✅ MVC-based web applications
-✅ Clean separation of concerns
+* ✅ Sending data to JSP / Thymeleaf
+* ✅ MVC-based web applications
+* ✅ Clean separation of concerns
 **What Model is NOT**
-❌ It does not read request headers
-❌ It does not manage sessions
-❌ It does not contain HTTP info
+* ❌ It does not read request headers
+* ❌ It does not manage sessions
+* ❌ It does not contain HTTP info
 
 **Key Differences**
 
@@ -216,8 +216,8 @@ public String profile(ModelMap model) {
 * Slightly more flexible due to Map behavior
 * Ordered attributes
 **When to use**
-✅ When Map semantics are useful
-⚠️ Otherwise, prefer Model
+* ✅ When Map semantics are useful
+* ⚠️ Otherwise, prefer Model
 
 4️⃣ **ModelAndView**
 - **What it is**
@@ -241,9 +241,9 @@ public ModelAndView profile() {
 * More verbose
 * Explicit control
 **When to use**
-✅ When view and model must be returned together
-⚠️ Legacy codebases
-⚠️ Rare in modern Spring Boot apps
+* ✅ When view and model must be returned together
+* ⚠️ Legacy codebases
+* ⚠️ Rare in modern Spring Boot apps
 
 **Side-by-Side Comparison**
 | **Feature** | **Model** | **ModelMap** | **ModelAndView** |
@@ -290,10 +290,10 @@ public void createUser(HttpServletRequest request) throws IOException {
 }
 ```
 **Problems**
-❌ Manual JSON parsing
-❌ Tight coupling to Servlet API
-❌ Boilerplate
-❌ Hard to test
+* ❌ Manual JSON parsing
+* ❌ Tight coupling to Servlet API
+* ❌ Boilerplate
+* ❌ Hard to test
 
 ```
 **What @RequestBody Actually Does (Internals)**
@@ -319,7 +319,7 @@ HttpMessageConverter
 3. Reads request InputStream
 4. Converts JSON → Java object
 5. Injects object into controller method
-✅ All without you touching HttpServletRequest
+   - ✅ All without you touching HttpServletRequest
 
 **Validation Becomes Declarative**
 ```
@@ -330,7 +330,7 @@ public void createUser(@Valid @RequestBody User user) {
 Spring automatically:
 * Validates request body
 * Returns 400 Bad Request if invalid
-❌ Very hard to do cleanly with HttpServletRequest
+* ❌ Very hard to do cleanly with HttpServletRequest
 
 **Comparison: HttpServletRequest vs @RequestBody**
 
