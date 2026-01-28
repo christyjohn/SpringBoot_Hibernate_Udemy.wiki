@@ -69,3 +69,5 @@ public class CustomerController {
     }
 }
 ```
+
+[**@ModelAttribute**](https://github.com/christyjohn/SpringBoot_Hibernate_Udemy/wiki/Spring-MVC#model-attribute-anchor)
