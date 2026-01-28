@@ -61,6 +61,23 @@ public UserDetailsManager userDetailsManager(DataSource dataSource) {
     return new JdbcUserDetailsManager(dataSource);
 }
 ```
+If you are using custom tables we can use queries to check the credentials
+```
+@Bean
+public UserDetailsManager userDetailsManager(DataSource dataSource) {
+    JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(dataSource);
+
+    // define query to retrieve a user by username
+    jdbcUserDetailsManager.setUsersByUsernameQuery(
+            "select user_id, pw, active from members where user_id=?");
+
+    // define query to retrieve the authorities/roles by username
+    jdbcUserDetailsManager.setAuthoritiesByUsernameQuery(
+            "select user_id, role from roles where user_id=?");
+
+    return jdbcUserDetailsManager;
+}
+```
 
 #### Cross-Site Request Forgery (CSRF) ####
 CSRF or XSRF is a web security vulnerability that tricks a logged-in user's browser into executing unwanted actions on a trusted website, such as changing passwords or transferring funds. It exploits the trust a site has in a user's browser, which automatically includes authentication cookies with requests.
