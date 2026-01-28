@@ -119,3 +119,32 @@ A common concern with Spring Data REST is the potential for tight coupling betwe
 
 ** Note ** - If you want to customize the default features exported by Spring Data Rest, use `@RepositoryRestResource`.
 For example, to change the endpoint, use `@RepositoryRestResource(name='todolist')`. This now makes the endpoint to `http://localhost:8080/todolist`.
+
+#### PATCH ####
+You need Jackson binding to send the changes as a payload and use it to update fields.
+
+```
+import tools.jackson.databind.json.JsonMapper;
+
+@RestController
+@RequestMapping("/api")
+public class TaskListController {
+
+    ...
+    private JsonMapper jsonMapper;
+
+    ...
+    
+    @PatchMapping("tasklist/{taskId}")
+    public Task patchTask(@PathVariable int taskId, @RequestBody Map<String, Object> patchPayload) {
+
+        ...
+
+        // Apply the partial updates to the existing task object
+        Task patchedTask = jsonMapper.updateValue(task, patchPayload);
+        patchedTask = taskService.save(patchedTask);
+
+        ...
+    }
+}
+```
