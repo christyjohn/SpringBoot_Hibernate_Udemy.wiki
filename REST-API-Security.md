@@ -89,3 +89,34 @@ Preventing XSS requires a defense-in-depth approach, focusing on treating all us
 * **HTML Sanitization**: If rich HTML content is necessary (e.g., in a comment section), use a reputable library like DOMPurify to safely parse and clean the HTML, removing any unsafe elements or attributes.
 * **Content Security Policy (CSP)**: Implement a robust Content Security Policy (CSP) as a final layer of defense. CSP is an HTTP header that restricts the dynamic resources (scripts, styles, etc.) the browser is allowed to load, which can block XSS attacks even if a vulnerability exists.
 * **Secure Cookies**: Set the HttpOnly flag on cookies to prevent client-side JavaScript from accessing them, which mitigates the impact of session hijacking.
+
+##### When to use CSRF protection #####
+* The Spring Security team recommends 
+    - Use CSRF protection for any normal browser web requests.
+    - traditional web apps with HTML forms to add/modify data.
+* If you are building a REST API for non-browser clients
+    - you may want to disable CSRF protection
+* In general, not required for stateless REST APIs
+    - That use POST, PUT, DELETE and/or PATCH
+
+```
+@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+	http.authorizeHttpRequest(configurer ->
+		configurer
+			.requestMatchers(HttpMethod.GET, "/api/tasklist").hasRole("EMPLOYEE");
+			.requestMatchers(HttpMethod.GET, "/api/tasklist/**").hasRole("EMPLOYEE");
+			.requestMatchers(HttpMethod.POST, "/api/tasklist").hasRole("MANAGER");
+			.requestMatchers(HttpMethod.PUT, "/api/tasklist").hasRole("MANAGER");
+			.requestMatchers(HttpMethod.DELETE, "/api/tasklist/**").hasRole("ADMIN")
+	);
+	
+	// use Http Basic authentication
+	http.httpBasic(Customer.WithDefaults());
+	
+	// disable Cross Site Request Forgery (CSRF)
+	http.csrf(csrf -> csrf.disable());
+	
+	return http.build();
+}
+```
