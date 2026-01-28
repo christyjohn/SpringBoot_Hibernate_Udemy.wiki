@@ -58,7 +58,8 @@ public class CustomerController {
      }
     
     @PostMapping("/processForm")
-    public String processForm(@Valid @ModelAttribute("customer") Customer theCustomer, BindingResult theBindingResult) {
+    public String processForm(@Valid @ModelAttribute("customer") Customer theCustomer, 
+                                BindingResult theBindingResult) {
     
     if (theBindingResult.hasErrors()) {
         return "customer-form";
