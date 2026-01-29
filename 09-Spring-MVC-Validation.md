@@ -16,7 +16,7 @@
 * **@Future/@Past** - Date must be in future or past of given date
 
 ### Validation Examples ###
-1. **Required field**
+1️⃣ **Required field**
 
 #### Entity ####
 ```
@@ -70,7 +70,7 @@ public class CustomerController {
 }
 ```
 
-2. **Trim White space**
+2️⃣ **Trim White space**
 ```
 @InitBinder
 public void initBinder(WebDataBinder dataBinder) {
@@ -86,7 +86,7 @@ public void initBinder(WebDataBinder dataBinder) {
 **StringTrimmerEditor**
 - In Spring Boot, the StringTrimmerEditor is used to automatically trim whitespace from all String fields in data bound from web requests (like form submissions). It can also be configured to convert empty strings (after trimming) to null. 
 
-3. **Regular Expression**
+3️⃣ **Regular Expression**
 #### Entity ####
 ```
 @Pattern(regexp = "^[a-zA-Z0-9]{5}", message="only 5 chars/digits")
