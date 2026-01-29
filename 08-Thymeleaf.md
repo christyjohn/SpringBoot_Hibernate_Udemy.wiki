@@ -35,4 +35,4 @@ Add the CSS file under resources/static folder. You can add additional folders l
                            th:text="${tempSystem}" />
 ```
 
-[Crating a form - Tutorial](https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html#creating-a-form)
+[Creating a form - Tutorial](https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html#creating-a-form)
