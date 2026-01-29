@@ -85,3 +85,10 @@ public void initBinder(WebDataBinder dataBinder) {
 
 **StringTrimmerEditor**
 - In Spring Boot, the StringTrimmerEditor is used to automatically trim whitespace from all String fields in data bound from web requests (like form submissions). It can also be configured to convert empty strings (after trimming) to null. 
+
+* **Regular Expression**
+#### Entity ####
+```
+@Pattern(regexp = "^[a-zA-Z0-9]{5}", message="only 5 chars/digits")
+private String postalCode;
+```
