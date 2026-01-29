@@ -51,7 +51,21 @@ public class DemoSecurityConfig {
     }
 }
 ```
-
+#### Using the DB to store credentials ####
+- Add the DB details in `application.yml` file.
+```
+spring:
+  application:
+    name: cruddemo
+  datasource:
+    url: jdbc:mysql://localhost:3306/task_list_application
+    username: springstudent
+    password: springstudent
+  security:
+    user:
+      name: christy
+      password: test123
+```
 ### UserDetailsManager ###
 An extension of the [UserDetailsService](https://docs.spring.io/spring-security/site/docs/4.0.x/apidocs/org/springframework/security/core/userdetails/UserDetailsService.html) which provides the ability to create new users and update existing ones.
 We use this to get the data from the DB instead of hard coding as above.
@@ -150,4 +164,3 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 }
 ```
 
-#### Using the DB to store credentials ####
