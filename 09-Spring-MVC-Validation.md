@@ -92,3 +92,14 @@ public void initBinder(WebDataBinder dataBinder) {
 @Pattern(regexp = "^[a-zA-Z0-9]{5}", message="only 5 chars/digits")
 private String postalCode;
 ```
+4️⃣ **Type Mismatch**
+```
+@NotNull(message="is required")
+@Min(value=0, message="must be greater than or equal to zero")
+@Max(value=10, message="must be less than or equal to 10")
+private Integer freePasses;
+```
+Add a messages.properties file. (NB: the names should be exact, even a messages.yml format will also fail)
+```
+typeMismatch.customer.freePasses=Invalid number
+```
