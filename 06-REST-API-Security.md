@@ -142,7 +142,6 @@ Preventing XSS requires a defense-in-depth approach, focusing on treating all us
 
 ```
 @Bean
-@Bean
 public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 	http.authorizeHttpRequests(configurer ->
 			configurer
