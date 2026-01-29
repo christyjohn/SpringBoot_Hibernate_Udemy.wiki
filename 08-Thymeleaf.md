@@ -14,6 +14,8 @@ Add the CSS file under resources/static folder. You can add additional folders l
 * **Text Field** - <input type="text" th:field="*{firstName}" />` - firstName is the property of student. `*{firstName} is short for `{student.firstName}`. When form is loaded it will read student from model and call `student.getFirstName()`. When form is submitted, Spring MVC will create a new `Student` instance and add to the model, then call `student.setFirstName()`.
 * **Drop Down List**   
 ```
+
+[Creating a form - Tutorial](https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html#creating-a-form)
 <select th:field="*{country}" > 
     <option th:each="tempCountry : ${countries}" th:value="${tempCountry}" th:text="${tempCountry}" />
 </select>
