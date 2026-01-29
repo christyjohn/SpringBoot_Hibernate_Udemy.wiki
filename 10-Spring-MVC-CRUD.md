@@ -18,8 +18,8 @@ return "redirect:/products/list";
 ```
 or
 ```
-<form action="#" th:action="@{/employees/showFormForUpdate}" method="POST">
-    <input type="hidden" name="employeeId" th:value="${tempEmployee.id}" />
+<form action="#" th:action="@{/products/showFormForUpdate}" method="POST">
+    <input type="hidden" name="id" th:value="${product.id}" />
     <button type="submit" class="btn btn-info btn-sm">Update</button>
 </form>
 ```
