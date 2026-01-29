@@ -5,3 +5,7 @@ By default the `http://localhost:8080/` will generate a **Whitelabel Error Page*
 ```
 <meta http-equiv="refresh" content="0; URL='products/list'">
 ```
+* **Redirect to a view from controller** 
+```
+return "redirect:/products/list";
+```
