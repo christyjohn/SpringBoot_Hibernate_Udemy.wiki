@@ -9,3 +9,10 @@ By default the `http://localhost:8080/` will generate a **Whitelabel Error Page*
 ```
 return "redirect:/products/list";
 ```
+
+* **Updating Product**
+When updating a product add a hidden id field, otherwise it will create a new product. Explanation for this is given by Chat at [Why hidden id is needed](https://www.udemy.com/course/spring-hibernate-tutorial/learn/lecture/36837762#questions/21583030)
+```
+!-- Add hidden form field to handle update -->
+<input type="hidden" th:field="*{id}" />
+```
