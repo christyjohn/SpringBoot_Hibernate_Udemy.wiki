@@ -110,6 +110,7 @@ typeMismatch.customer.freePasses=Invalid number
 @CourseCode(value="LUV", message="must start with LUV")
 private String courseCode;
 ```
+We can customize the code by giving say "TOPS" instead of "LUV", and the corresponding message; if we don't give any value it will take the default value from the annotation class given below.
 **Annotation**
 ```
 import jakarta.validation.Constraint;
@@ -136,5 +137,39 @@ public @interface CourseCode {
 
     // define default payloads
     public Class<? extends Payload>[] payload() default {};
+}
+```
+- **`@Constraint`** - The actual class that has the business logic that validates the field or method.
+- **`@Target`** - Where can we apply the annotation
+- **`@Retention`** - How long should the annotation be retained.
+
+**Validator Class**
+```
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
+
+public class CourseCodeConstraintValidator  implements ConstraintValidator<CourseCode, String> {
+
+    private String coursePrefix;
+
+    @Override
+    public void initialize(CourseCode theCourseCode) {
+        coursePrefix = theCourseCode.value();
+    }
+
+    @Override
+    public boolean isValid(String theCode, ConstraintValidatorContext theConstraintValidatorContext) {
+
+        boolean result;
+
+        if (theCode != null) {
+            result = theCode.startsWith(coursePrefix);
+        }
+        else {
+            result = true;
+        }
+
+        return result;
+    }
 }
 ```
