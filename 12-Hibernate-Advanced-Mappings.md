@@ -509,7 +509,9 @@ public class Course {
 
     ...
     
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY,
+        cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                CascadeType.DETACH, CascadeType.REFRESH})
     @JoinTable(
         name="course_student",
         joinColumns=@JoinColumn(name="course_id"),
@@ -540,7 +542,9 @@ public class Student {
 
     ...
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY,
+        cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                CascadeType.DETACH, CascadeType.REFRESH})
     @JoinTable(
         name="course_student",
         joinColumns=@JoinColumn(name="student_id"),
