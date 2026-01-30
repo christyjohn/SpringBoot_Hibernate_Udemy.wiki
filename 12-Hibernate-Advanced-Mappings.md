@@ -366,4 +366,8 @@ public class Instructor {
     ...
 }
 ```
-
+### **Fetch Type - Eager vs Lazy** ###
+* **Eager Loading**
+    * Eager loading will load all dependent entities. Load instructor and all their courses at once.
+* **Lazy Loading**
+    * Lazy loading will load the main dependencies first, and load dependent entities on demand(lazy).
