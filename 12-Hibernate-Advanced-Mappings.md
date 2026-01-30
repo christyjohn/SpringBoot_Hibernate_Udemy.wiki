@@ -494,5 +494,77 @@ public class Course {
  5️⃣ **ManyToMany**
 <img width="833" height="404" alt="Many-To-Many" src="https://github.com/user-attachments/assets/b5c31d45-66c8-4bf3-8b7d-fa5cdc68ff66" />
 
+**Scenario**
+* A course can have many students.
+* A student can have many courses.
+* Need to track which student is in which course and vice-versa.
 * **Join Table**
-A table that provides a mapping between two tables. It has foreign keys for each table to define the mapping relationship.
+A table that provides a mapping between two tables. It has foreign keys for each table to define the mapping relationship. course_student is the join table in this case.
+* `course_student` table - **PRIMARY KEY** (`course_id`, `student_id`), **FOREIGN KEY** (`course_id`) **REFERENCES** `'course' ('id'`, **FOREIGN KEY** (`student_id`) **REFERENCES** `'student' ('id')`
+
+```
+@Entity
+@Table(name="course")
+public class Course {
+
+    ...
+    
+    @ManyToMany
+    @JoinTable(
+        name="course_student",
+        joinColumns=@JoinColumn(name="course_id"),
+        inverseJoinColumns=@JoinColumn(name="student_id")
+        )
+    private List<Student> students;
+
+    // getters / setters
+    
+    ...
+
+}
+```
+#### **More: @JoinTable** ####
+* `@JoinTable` tells Hibernate
+    * Look at the `course_id` column in **course_student** table
+    * For the other side (inverse), look at the `student_id` column in the **course_student** table
+    * Use this information to find relationship between course and students
+### **More on "inverse"** ####
+* In this context, we are defining the relationship in the **Course** class
+* The **Student** class is on the "other side"... so it is considered the "inverse"
+* "Inverse" refers to the "other side" of the relationship
+
+```
+@Entity
+@Table(name="student")
+public class Student {
+
+    ...
+
+    @ManyToMany
+    @JoinTable(
+        name="course_student"
+        joinColumns=@JoinColumn(name="student_id"),
+        inverseJoinColumns=@JoinColumn(name="course_id")
+        )
+    private<List> course;
+ 
+    // getters / setters
+
+    ...
+
+}
+```
+#### **More: @JoinTable** ####
+* `@JoinTable` tells Hibernate
+    * Look at the `student_id` column in **course_student** table
+    * For the other side (inverse), look at the `course_id` column in the **course_student** table
+    * Use this information to find relationship between student and courses
+### **More on "inverse"** ####
+* In this context, we are defining the relationship in the **Student** class
+* The **Course** class is on the "other side"... so it is considered the "inverse"
+* "Inverse" refers to the "other side" of the relationship
+
+### Real world Project Requirement ###
+* If you delete a course, **DO NOT** delete the students
+* If you delete a student **DO NOT** delete the course
+* Cascading to handle cascading saves... but **NOT** deletes
