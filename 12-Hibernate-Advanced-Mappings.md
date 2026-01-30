@@ -338,3 +338,32 @@ public class AppDAOImpl implements AppDAO {
 * Uncomment `tempInstructorDetail.getInstructor().setInstructorDetail(null);` to delete instructor only and not instructor detail.
 
 3️⃣ **One-to-Many - Bidirectional**
+
+<img width="488" height="397" alt="One-to-Many" src="https://github.com/user-attachments/assets/9de1a836-cbd1-4152-a897-5b10e709e41c" />
+
+* **Entities**
+```
+@Entity
+@Table(name="course")
+public class Course {
+    ...
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.DETACH, CascadeType.REFRESH})
+    @JoinColumn(name="instructor_id")
+    private Instructor instructor;
+    ...
+}
+```
+```
+@Entity
+@Table(name="instructor")
+public class Instructor {
+    ...
+    @OneToMany(mappedBy = "instructor",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                    CascadeType.DETACH, CascadeType.REFRESH})
+    private List<Course> courses;
+    ...
+}
+```
+
