@@ -106,12 +106,12 @@ session.remove(user); // or delete(user)
 | **MERGE** | If entity is merged, then related entity will also be merged |
 | **ALL** | All of the above cascade cases |
 
-## @JoinColumn ## — _**Who owns the relationship?**_
+### @JoinColumn — _**Who owns the relationship?**_
 `@JoinColumn is placed on the entity that contains the foreign key column`
 **Rule of thumb**
 `The table with the FK = the owning side`
 
-## mappedBy ## — _**Who does NOT own the relationship?**_
+### mappedBy — _**Who does NOT own the relationship?**_
 `mappedBy` tells Hibernate:
 `“The foreign key is managed on the other side.”`
 **Key idea**
@@ -121,10 +121,12 @@ session.remove(user); // or delete(user)
 1️⃣ **One-to-One - Unidirectional** 
 
 <img width="202" height="378" alt="One-to-One_Uni" src="https://github.com/user-attachments/assets/6f2280f7-4452-495c-8f81-6b8e264fcc38" />
-* **Instructor **owns the relationship
-* **InstructorDetail **is the inverse side
 
-* JoinColumn and mappedBy 
+- **Instructor** owns the relationship
+- **InstructorDetail** is the inverse side
+
+* **JoinColumn and mappedBy** 
+
 ```
 @Entity
 @Table(name = "instructor")
@@ -135,13 +137,14 @@ public class Instructor {
     private InstructorDetail instructorDetail;
 }
 ```
+
 ```
 public class InstructorDetail {
    ...
    @OneToOne(mappedBy="instructorDetail", cascade = CascadeType.ALL)
     private Instructor instructor;
 }
-@Entity
+```
 
 ### Implementation ###
 * **Entities**
@@ -247,7 +250,10 @@ public class CruddemoApplication {
 	}
 }
 ```
+
 2️⃣ **One-to-One - Bidirectional**
+
+* Same ER diagram as above.
 * **Entity**
 Add the following to `InstructorDetail` class
 ```
