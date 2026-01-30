@@ -96,8 +96,6 @@ session.remove(user); // or delete(user)
 
 ### **Mappings**
 
-1️⃣ **One-to-One - Unidirectional** 
-
 **Cascade Types**
 | **Cascade Type** | **Description** |
 | :--- | :--- |
@@ -107,6 +105,43 @@ session.remove(user); // or delete(user)
 | **DETACH** | If entity is detached (not associated with session), then related entity will also be detached | 
 | **MERGE** | If entity is merged, then related entity will also be merged |
 | **ALL** | All of the above cascade cases |
+
+## @JoinColumn ## — _**Who owns the relationship?**_
+`@JoinColumn is placed on the entity that contains the foreign key column`
+**Rule of thumb**
+`The table with the FK = the owning side`
+
+## mappedBy ## — _**Who does NOT own the relationship?**_
+`mappedBy` tells Hibernate:
+`“The foreign key is managed on the other side.”`
+**Key idea**
+* mappedBy never creates a column
+* It points to the field name on the owning entity
+
+1️⃣ **One-to-One - Unidirectional** 
+
+<img width="202" height="378" alt="One-to-One_Uni" src="https://github.com/user-attachments/assets/6f2280f7-4452-495c-8f81-6b8e264fcc38" />
+* **Instructor **owns the relationship
+* **InstructorDetail **is the inverse side
+
+* JoinColumn and mappedBy 
+```
+@Entity
+@Table(name = "instructor")
+public class Instructor {
+    ...
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "instructor_detail_id")
+    private InstructorDetail instructorDetail;
+}
+```
+```
+public class InstructorDetail {
+   ...
+   @OneToOne(mappedBy="instructorDetail", cascade = CascadeType.ALL)
+    private Instructor instructor;
+}
+@Entity
 
 ### Implementation ###
 * **Entities**
