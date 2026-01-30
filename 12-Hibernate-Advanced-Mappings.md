@@ -96,7 +96,7 @@ session.remove(user); // or delete(user)
 
 ### **Mappings**
 
-1️⃣ **One-to-One**
+1️⃣ **One-to-One - Unidirectional** 
 
 **Cascade Types**
 | **Cascade Type** | **Description** |
@@ -210,5 +210,43 @@ public class CruddemoApplication {
 
 		System.out.println("Done!");
 	}
+}
+```
+2️⃣ **One-to-One - Bidirectional**
+* **Entity**
+Add the following to `InstructorDetail` class
+```
+@Entity
+@Table(name="instructor_detail")
+public class InstructorDetail {
+
+	...
+
+    // add @OneToOne annotation
+    @OneToOne(mappedBy="instructorDetail", cascade = CascadeType.ALL)
+    private Instructor instructor;
+}
+```
+* **DAO**
+```
+public interface AppDAO {
+
+    ...
+
+    InstructorDetail findInstructorDetailById(int theId);
+}
+```
+```
+@Repository
+public class AppDAOImpl implements AppDAO {
+
+    private EntityManager entityManager;
+	
+	...
+	
+	@Override
+    public InstructorDetail findInstructorDetailById(int id) {
+        return entityManager.find(InstructorDetail.class, id);
+    }
 }
 ```
