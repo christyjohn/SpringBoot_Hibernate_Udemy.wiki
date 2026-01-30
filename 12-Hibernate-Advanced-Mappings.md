@@ -268,3 +268,30 @@ private void findInstructorDetail(AppDAO appDAO, int id) {
 
 ### N.B ###
 While using Lombok with hibernate, make sure to use `@Getter` and `@Setter` instead of `@Data`, as the `equals()` and `hashCode()` methods are known to create issues like looping calls in bidirectional mappings. Also implement overridden `toString()` method.
+
+* **Cascade Delete**
+```
+@Repository
+public class AppDAOImpl implements AppDAO {
+
+    private EntityManager entityManager;
+	
+	...
+	
+	@Override
+    @Transactional
+    public void deleteInstructorDetailById(int id) {
+        // retrieve instructor detail
+        InstructorDetail tempInstructorDetail = entityManager.find(InstructorDetail.class, id);
+
+        // remove the associated object reference
+        // break bi-directional link
+        //
+        // tempInstructorDetail.getInstructor().setInstructorDetail(null);
+
+        // delete the instructor detail
+        entityManager.remove(tempInstructorDetail);
+    }
+}
+```
+* Uncomment `tempInstructorDetail.getInstructor().setInstructorDetail(null);` to delete instructor only and not instructor detail.
