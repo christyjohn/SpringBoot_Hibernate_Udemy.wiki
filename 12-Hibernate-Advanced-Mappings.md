@@ -370,4 +370,122 @@ public class Instructor {
 * **Eager Loading**
     * Eager loading will load all dependent entities. Load instructor and all their courses at once.
 * **Lazy Loading**
-    * Lazy loading will load the main dependencies first, and load dependent entities on demand(lazy).
+    * Lazy loading will load the main dependencies first, and load dependent entities on demand(lazy). However this requires an open Hibernate session. If session is closed, Hibernate will throw an exception.
+
+**Default Fetch Types**
+| **Mapping** | **Default Fetch Type** |
+| :--- | :--- |
+| **@OneToOne** | FetchType.EAGER |
+| **@OneToMany** | FetchType.LAZY |
+| **ManyToOne** | FetchType.EAGER |
+| **ManyToMany** | FetchType.LAZY |
+
+```
+@OneToMany(mappedBy = "instructor",
+            fetch = FetchType.EAGER,
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                    CascadeType.DETACH, CascadeType.REFRESH})
+private List<Course> courses;
+```
+* If you want to lazily load the OneToMany relation (which is default), you need to use the query.
+
+* **Entity**
+```
+@Entity
+public class Instructor {
+    ...
+    @OneToMany(mappedBy = "instructor",
+            fetch = FetchType.LAZY, // by default Lazy, explicitly added for clarity
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                    CascadeType.DETACH, CascadeType.REFRESH})
+    private List<Course> courses;
+```
+* **DAO**
+```
+public class AppDAOImpl implements AppDAO {
+    ...
+    @Override
+    public List<Course> findCoursesByInstructorId(int id) {
+	// create query
+	TypedQuery<Course> query = entityManager.createQuery(
+			"from Course where instructor.id = :data", Course.class);
+	query.setParameter("data", id);
+
+	// execute query
+	List<Course> courses = query.getResultList();
+
+	return courses;
+    }
+}
+```
+* **Main**
+```
+@SpringBootApplication
+public class CruddemoApplication {
+    ...
+    private void findCoursesForInstructor(AppDAO appDAO, int id) {
+	System.out.println("Finding instructor id: " + id);
+	Instructor tempInstructor = appDAO.findInstructorById(id);
+	System.out.println("tempInstructor: " + tempInstructor);
+
+	// find courses for instructor
+	System.out.println("Finding courses for instructor id: " + id);
+	List<Course> courses = appDAO.findCoursesByInstructorId(id);
+
+	// associate the objects
+	tempInstructor.setCourses(courses);
+	System.out.println("the associated courses: " + tempInstructor.getCourses());
+	System.out.println("Done!");
+    }
+}
+```
+### JOIN FETCH ###
+The previous silution worked, but needed an extra query. We can do the same with a single query while keeping LAZY fetching.
+
+* **TypedQuery in DAO (every thing else similar as above)**
+```
+// create query
+TypedQuery<Instructor> query = entityManager.createQuery(
+		"select i from Instructor i "
+        	+ "JOIN FETCH i.courses "
+		+ "JOIN FETCH i.instructorDetail "
+		+ "where i.id = :data", Instructor.class
+);
+```
+4️⃣ **OneToMany - Unidirectional**
+<img width="497" height="522" alt="One-to-Many_Uni" src="https://github.com/user-attachments/assets/afea7a73-7b78-47bd-93dd-615b1fd6532c" />
+
+* **Entities**
+```
+@Entity
+@Table(name="review")
+public class Review {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id")
+    private int id;
+
+    @Column(name = "comment")
+    private String comment;
+    ...
+}
+```
+```
+Entity
+@Table(name="course")
+public class Course {
+    ...
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "course_id")
+    private List<Review> reviews; // here the owning side is Course, so it is added here.
+
+    // add a convenience method
+    public void addReview(Review theReview) {
+	if (reviews == null) {
+		reviews = new ArrayList<>();
+	}
+	reviews.add(theReview);
+    }
+    ...
+}
+```
