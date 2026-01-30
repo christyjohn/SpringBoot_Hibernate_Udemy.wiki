@@ -542,7 +542,7 @@ public class Student {
 
     @ManyToMany
     @JoinTable(
-        name="course_student"
+        name="course_student",
         joinColumns=@JoinColumn(name="student_id"),
         inverseJoinColumns=@JoinColumn(name="course_id")
         )
