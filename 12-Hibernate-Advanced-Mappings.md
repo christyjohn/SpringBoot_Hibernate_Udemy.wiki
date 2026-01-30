@@ -295,3 +295,5 @@ public class AppDAOImpl implements AppDAO {
 }
 ```
 * Uncomment `tempInstructorDetail.getInstructor().setInstructorDetail(null);` to delete instructor only and not instructor detail.
+
+3️⃣ **One-to-Many - Bidirectional**
