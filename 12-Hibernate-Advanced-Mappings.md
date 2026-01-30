@@ -489,3 +489,10 @@ public class Course {
     ...
 }
 ```
+* For delete course, we don't need to do any additional work as the `cascade = CascadeType.AL` is set for reviews in Course entity. We can add the method in main and call the old `deleteCoursebyId()` method.
+
+ 5️⃣ **ManyToMany**
+<img width="833" height="404" alt="Many-To-Many" src="https://github.com/user-attachments/assets/b5c31d45-66c8-4bf3-8b7d-fa5cdc68ff66" />
+
+* **Join Table**
+A table that provides a mapping between two tables. It has foreign keys for each table to define the mapping relationship.
