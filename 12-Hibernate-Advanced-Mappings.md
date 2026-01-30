@@ -7,3 +7,142 @@
 | **Remove** | Transitions managed entity to be removed. Next flush / commit will delete from db |
 | **Refresh** | Reload / synch object with data from db. Prevents stale data |
 
+![Entity Lifecycle diagra](https://miro.medium.com/v2/resize%3Afit%3A1400/1%2Al0GHWgJgIUvqgNAb87xlnQ.png)
+
+1️⃣ **Transient State**
+`Pure Java object – Hibernate doesn’t know it exists`
+```
+User user = new User();   // Transient
+user.setName("Christy");
+```
+**Characteristics**
+* Not associated with any Hibernate Session
+* No database row
+* No persistence tracking
+* Garbage-collectable
+
+2️⃣ **Persistent State**
+`Managed by Hibernate inside Persistence Context`
+```
+session.save(user);   // or persist(user)
+```
+**Characteristics**
+* Associated with a `Session`
+* Hibernate tracks changes **(dirty checking)**
+* Has a database identity (primary key)
+* Automatically synchronized with DB at:
+    * `flush()`
+    * transaction commit
+```
+user.setName("John");  // Auto-detected, no explicit update()
+```
+
+3️⃣ **Detached State**
+`Was persistent, but session is gone`
+```
+session.close();
+// OR
+session.evict(user);
+```
+**Characteristics**
+* Has DB identity
+* NOT tracked by Hibernate
+* Changes are NOT auto-saved
+* Common in:
+    * Web apps
+    * Microservices
+    * DTO mapping
+```
+user.setName("Updated"); // Hibernate won't know
+```
+4️⃣ **Removed State**
+`Scheduled for deletion`
+```
+session.remove(user); // or delete(user)
+```
+**Characteristics**
+* Entity marked for deletion
+* Actual DELETE happens on flush / commit
+* Still managed until transaction ends
+
+#### Lifecycle Transitions (Cheat Sheet) ####
+| Action | From → To |
+| :--- | ---: |
+| new Entity() | — → Transient |
+| save() / persist() | Transient → Persistent |
+| close() / evict() | Persistent → Detached |
+| merge() | Detached → Persistent |
+| remove() | Persistent → Removed |
+| commit() | Removed → Gone |
+
+#### Visual Flow ####
+```
+        new
+        ↓
+   TRANSIENT
+        |
+   persist/save
+        ↓
+   PERSISTENT  ←── merge ── DETACHED
+        |
+      remove
+        ↓
+    REMOVED
+        |
+     commit
+        ↓
+     DELETED
+```
+
+### **Mappings**
+
+1️⃣ **One-to-One**
+
+**Cascade Types**
+| **Cascade Type** | **Description** |
+| :--- | :--- |
+| **PERSIST** | If entry is persisted / saved, related entity will also be persisted |
+| **REMOVE** | If entity is removed / deleted, related entity will also be removed |
+| **REFRESH** | If entity is refreshed, related entity will also be refreshed |
+| **DETACH** | If entity is detached (not associated with session), then related entity will also be detached | 
+| **MERGE** | If entity is merged, then related entity will also be merged |
+| **ALL** | All of the above cascade cases |
+
+### Implementation ###
+* **Entities**
+```
+@Entity
+@Table(name="instructor_detail")
+public class InstructorDetail {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id")
+    private int id;
+
+    @Column(name="youtube_channel")
+    private String youtubeChannel;
+
+    ...
+}
+```
+```
+@Entity
+@Table(name="instructor")
+public class Instructor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id")
+    private int id;
+
+    @Column(name="first_name")
+    private String firstName;
+
+    ... 
+	
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "instructor_detail_id")
+    private InstructorDetail instructorDetail;
+}
+```
