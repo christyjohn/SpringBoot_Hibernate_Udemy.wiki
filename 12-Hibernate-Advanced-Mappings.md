@@ -250,3 +250,21 @@ public class AppDAOImpl implements AppDAO {
     }
 }
 ```
+* **Main**
+```
+private void findInstructorDetail(AppDAO appDAO, int id) {
+
+    InstructorDetail tempInstructorDetail = appDAO.findInstructorDetailById(id);
+
+    // print the instructor detail
+    System.out.println("tempInstructorDetail: " + tempInstructorDetail);
+
+    // print the associated instructor
+    System.out.println("the associated instructor: " + tempInstructorDetail.getInstructor());
+
+    System.out.println("Done!");
+}
+```
+
+### N.B ###
+While using Lombok with hibernate, make sure to use `@Getter` and `@Setter` instead of `@Data`, as the `equals()` and `hashCode()` methods are known to create issues like looping calls in bidirectional mappings. Also implement overridden `toString()` method.
