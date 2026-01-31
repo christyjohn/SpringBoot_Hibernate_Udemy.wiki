@@ -679,7 +679,7 @@ public String getFortune(boolean tripWire) {
 ```
 
 **Rethrow the exception**
-### MyDEmoLoggingAspect ###
+### MyDemoLoggingAspect ###
 
 ```
 try {
