@@ -61,7 +61,6 @@ public class LoggingAspect { }
 public void serviceMethods() {}
 ```
 5. **Weaving** - The process of linking aspects to target code.
-
-In Spring:
+* In Spring:
     * Happens at runtime
     * Uses proxies (JDK or CGLIB)
