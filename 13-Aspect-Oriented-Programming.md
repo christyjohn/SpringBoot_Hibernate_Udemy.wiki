@@ -55,7 +55,7 @@ public class LoggingAspect { }
 | `@AfterThrowing` | On exception |
 | `@Around` | Wraps method (most powerful) |
 3. **Join Point** - When to apply code during program execution.
-4. **Point Cut** - A rule that selects which join points to intercept.
+4. **Point Cut** - A rule (predicate expression) that selects which join points to intercept.
 ```
 @Pointcut("execution(* com.app.service.*.*(..))")
 public void serviceMethods() {}
@@ -75,3 +75,131 @@ public void serviceMethods() {}
 5. Advice executes → target method executes
 
 - Important: Spring AOP works only on Spring-managed beans.
+
+#### **Spring AOP vs AspectJ** ####
+| **Feature** | **Spring AOP** | **AspectJ** |
+| :--- | :--- | :--- |
+| Weaving | Runtime | Compile / Load / Runtime |
+| Join points | Methods only | Methods, fields, constructors |
+| Complexity | Simple | Powerful |
+| Typical use | Enterprise apps | Framework-level needs |
+
+#### **Implementation** ####
+* Add the following dependency to the POM file
+```
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aspectj</artifactId>
+</dependency>
+```
+1️⃣ **@BeforeAdvice** 
+
+##### **DAO** #####
+```
+public interface AccountDAO {
+	void addAccount();
+}
+```
+```
+@Repository
+public class AccountDAOImpl implements AccountDAO {
+    @Override
+    public void addAccount() {
+        System.out.println(getClass() + ": DOING MY DB WORK: ADDING AN ACCOUNT");
+    }
+}
+```
+##### **Aspect** #####
+```
+@Aspect
+@Component
+public class MyDemoLoggingAspect {
+    // this is where we add all of our related advices for logging
+    // let's start with an @Before advice
+    @Before("execution(public void addAccount())")
+    public void beforeAddAccountAdvice() {
+        System.out.println("=====>>> Executing @Before advice on addAccount()");
+    }
+}
+```
+##### **Main** ####
+```
+@SpringBootApplication
+public class AopdemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(AopdemoApplication.class, args);
+	}
+
+	@Bean
+	public CommandLineRunner commandLineRunner(AccountDAO theAccountDAO) {
+		return runner -> {
+			demoTheBeforeAdvice(theAccountDAO);
+		};
+	}
+
+	private void demoTheBeforeAdvice(AccountDAO theAccountDAO) {
+		// call the business method
+		theAccountDAO.addAccount();
+
+		// do it again!
+		System.out.println("\nlet's call it again!\n");
+
+		// call the business method again
+		theAccountDAO.addAccount();
+	}
+}
+```
+**NB** : This is just a dummy implementation to show the basics
+**Output**
+```
+=====>>> Executing @Before advice on addAccount()
+class com.christyjohn.aopdemo.dao.AccountDAOImpl: DOING MY DB WORK: ADDING AN ACCOUNT
+
+let's call it again!
+
+=====>>> Executing @Before advice on addAccount()
+class com.christyjohn.aopdemo.dao.AccountDAOImpl: DOING MY DB WORK: ADDING AN ACCOUNT
+```
+
+2️⃣ **Pointcut Expressions**
+**Pointcut Expression Language**
+- Execution pointcuts
+```
+execution(modifiers-pattern? return-type-pattern declaring-type-pattern? method-name-pattern(param-pattern) throws-pattern?
+```
+    - The pattern is optional if it has "?".
+
+1. match on method names
+
+    * Match only `addAccount()` method in `AccountDAO` class
+    ```
+    @Before("execution(public void com.christyjohn.aopdemo.dao.AccountDAO.addAccount())")
+    ```
+
+   * Match any addAccount() method in any class
+   ```
+   @Before("execution(public void addAccount())")
+   ```
+
+    * Match methods starting with add in any class
+    ```
+    @Before("execution(public void add*())")
+    ```
+
+    * Match methods starting with processCreditCard in any class
+    ```
+    @Before("execution(public VerificationResult processCreditCard*())”)
+    ```
+
+    * Use wildcards on return type
+    ```
+    @Before(“execution(public * processCreditCard*())”)
+    ```
+
+    * Modifier is optional … so you don’t have to list it
+    ```
+    @Before(“execution(* processCreditCard*())”)
+    ```
+
+    
