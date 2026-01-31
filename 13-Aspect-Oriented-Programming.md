@@ -380,6 +380,7 @@ Output: Account(name=null, level=null) true
 run after the method (success execution)
 
 #### MyDemoLoggingAspect ####
+
 ```
 @AfterReturning(pointcut="execution(* com.christyjohn.aopdemo.dao.AccountDAO.findAccounts(..))",
                                        returning="result")
@@ -388,11 +389,12 @@ public void afterReturningFindAccountsAdvice(JoinPoint theJoinPoint, List<Accoun
     // print out the results of the method call
     System.out.println("\n=====>>> result is: " + result);
 }
-``
+```
 
 `returning=result` means it returns result variable.
 
 #### AccountDAOImpl ####
+
 ```
 @Override
     public List<Account> findAccounts() {
@@ -413,6 +415,7 @@ public void afterReturningFindAccountsAdvice(JoinPoint theJoinPoint, List<Accoun
 ```
 
 #### Main ####
+
 ```
 @SpringBootApplication
 public class AopdemoApplication {
@@ -441,6 +444,7 @@ public class AopdemoApplication {
 	
 }
 ```
+
 We can modify the results too.
 
 8️⃣ **@AfterThrowing Advice**
@@ -454,6 +458,7 @@ run after method (if exception thrown)
     * Encapsulate this functionality in AOP aspect for easy reuse
 
 #### MyDemoLoggingAspect ####
+
 ```
 @AfterThrowing(
 pointcut="execution(* com.christyjohn.aopdemo.dao.AccountDAO.findAccounts(..))",
@@ -463,7 +468,9 @@ public void afterThrowingFindAccountsAdvice(JoinPoint theJoinPoint, Throwable th
 	System.out.println("\n=====>>> The exception is: " + theExc);
 }
 ```
+
 #### AccountDAOImpl ####
+
 ```
 @Override
     public List<Account> findAccounts(boolean tripWire) {
@@ -487,8 +494,11 @@ public void afterThrowingFindAccountsAdvice(JoinPoint theJoinPoint, Throwable th
 
         return myAccounts;
     }
+
 ```
+
 #### Main ####
+
 ```
 @SpringBootApplication
 public class AopdemoApplication {
@@ -520,6 +530,7 @@ public class AopdemoApplication {
 	
 }
 ```
+
 9️⃣ **@After Advice**
 
 run after the method (finally)
@@ -537,6 +548,7 @@ run after the method (finally)
         * Logging / auditing is the easiest case here
 
 #### MyDemoLoggingAspect ####
+
 ```
 @After("execution(* com.christyjohn.aopdemo.dao.AccountDAO.findAccounts(..))")
 public void afterFinallyFindAccountsAdvice(JoinPoint theJoinPoint) {
@@ -545,6 +557,7 @@ public void afterFinallyFindAccountsAdvice(JoinPoint theJoinPoint) {
 	String method = theJoinPoint.getSignature().toShortString();
 	System.out.println("\n=====>>> Executing @After (finally) on method: " + method);
 }
+
 ```
 
 🔟 **@Around Advice**
@@ -564,6 +577,7 @@ run before and after method
 When using @Around advice you will get a reference to a “proceeding join point”. This is a handle to the target method. Your code can use the proceeding join point to execute target method.
 
 #### Service ###
+
 ```
 @Service
 public class TrafficFortuneServiceImpl implements TrafficFortuneService {
@@ -583,8 +597,11 @@ public class TrafficFortuneServiceImpl implements TrafficFortuneService {
         return "Expect heavy traffic this morning";
     }
 }
+
 ```
+
 ### MyDemoLoggingAspect ###
+
 ```
 @Around("execution(* com.christyjohn.aopdemo.service.*.getFortune(..))")
 public Object aroundGetFortune(ProceedingJoinPoint theProceedingJoinPoint) throws Throwable {
@@ -608,8 +625,11 @@ public Object aroundGetFortune(ProceedingJoinPoint theProceedingJoinPoint) throw
 
    return result;
 }
+
 ```
+
 ### Main ###
+
 ```
 private void demoTheAroundAdvice(TrafficFortuneService theTrafficFortuneService) {
     System.out.println("\nMain Program: demoTheAroundAdvice");
@@ -618,11 +638,13 @@ private void demoTheAroundAdvice(TrafficFortuneService theTrafficFortuneService)
     System.out.println("\nMy fortune is: " + data);
     System.out.println("Finished");
 }
+
 ```
+
 **Throwing an exception**
 ### MyDemoLoggingAspect ##
 
-``
+```
     ...
 
     Object result = null;
@@ -639,8 +661,10 @@ private void demoTheAroundAdvice(TrafficFortuneService theTrafficFortuneService)
     }
     
     ...
+
 ```
 ### Service ###
+
 ```
 @Override
 public String getFortune(boolean tripWire) {
@@ -651,9 +675,12 @@ public String getFortune(boolean tripWire) {
 
     return getFortune();
 }
+
 ```
+
 **Rethrow the exception**
 ### MyDEmoLoggingAspect ###
+
 ```
 try {
     result = theProceedingJoinPoint.proceed();
@@ -664,4 +691,5 @@ try {
     // rethrow exception
     throw exc;
 }
+
 ```
