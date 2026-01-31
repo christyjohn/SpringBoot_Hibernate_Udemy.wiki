@@ -60,3 +60,8 @@ public class LoggingAspect { }
 @Pointcut("execution(* com.app.service.*.*(..))")
 public void serviceMethods() {}
 ```
+5. **Weaving** - The process of linking aspects to target code.
+
+In Spring:
+    * Happens at runtime
+    * Uses proxies (JDK or CGLIB)
