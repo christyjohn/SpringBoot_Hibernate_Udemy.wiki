@@ -170,7 +170,7 @@ execution(modifiers-pattern? return-type-pattern declaring-type-pattern? method-
 ```
     - The pattern is optional if it has "?".
 
-1. match on method names
+1. **Match on method names**
 
     * Match only `addAccount()` method in `AccountDAO` class
     ```
@@ -201,5 +201,55 @@ execution(modifiers-pattern? return-type-pattern declaring-type-pattern? method-
     ```
     @Before(“execution(* processCreditCard*())”)
     ```
+2. **Match on method parameters**
 
-    
+    * Match addAccount methods with no arguments
+    ```
+    @Before("execution(* addAccount())")
+    ```
+
+    * Match addAccount methods that have Account param
+    ```
+    @Before("execution(* addAccount(com.luv2code.aopdemo.Account))")
+    ```
+
+    * Match addAccount methods with any number of arguments
+    ```
+    @Before("execution(* addAccount(..))”)
+    ```
+
+3. **Match on packages**
+
+    * Match any method in our DAO package: com.christyjohn.aopdemo.dao
+    ```
+    @Before("execution(* com.christyjohn.aopdemo.dao.*.*(..))")
+    ```
+
+3️⃣ **Pointcut Declarations**
+
+How can we reuse a pointcut expression to apply to multiple advices? We could copy/paste, but that is a naive solution. Ideal solution is to create a pointcut declaration once and apply it to multiple advices.
+
+##### Create a pontcut decalaration #####
+```
+@Pointcut("execution(* com.christyjohn.aopdemo.dao.*.*(..))")
+private void forDaoPackage() {}
+```      
+Use it anywhere. Sample impl below
+```
+@Aspect
+@Component
+public class MyDemoLoggingAspect {
+	@Pointcut("execution(* com.christyjohn.aopdemo.dao.*.*(..))")
+	private void forDaoPackage() {}
+	
+	@Before("forDaoPackage()")
+	public void beforeAddAccountAdvice() {
+		…
+	}
+	
+	@Before("forDaoPackage()")
+	public void performApiAnalytics() {
+		…
+	}
+}
+```
