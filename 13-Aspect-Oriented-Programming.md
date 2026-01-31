@@ -12,7 +12,7 @@ If you add these inside every service method, you get:
 * Code duplication
 * Messy business logic
 * Harder maintenance
-👉 **AOP cleanly separates these “cross-cutting concerns” from core business logic.**
+👉 `**AOP cleanly separates these “cross-cutting concerns” from core business logic.**`
 
 **Core idea of AOP**
 `**Apply behavior to methods automatically, without modifying their code.**`
