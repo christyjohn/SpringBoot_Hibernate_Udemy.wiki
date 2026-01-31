@@ -7,6 +7,7 @@ In real applications, some logic is needed everywhere but doesn’t belong to bu
 * Auditing
 * Exception handling
 * API Management
+
 If you add these inside every service method, you get:
 * Code duplication
 * Messy business logic
