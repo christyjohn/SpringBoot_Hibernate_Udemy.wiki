@@ -24,7 +24,7 @@ If you add these inside every service method, you get:
 * **Business code in your application is cleaner**
     * Only applies to business functionality
     * Reduces code complexity
-* Configurable
+* **Configurable**
     * Based on configuration, apply Aspects selectively to different parts of app
     * No need to make changes to main application code … very important!
 
@@ -46,6 +46,7 @@ If you add these inside every service method, you get:
 public class LoggingAspect { }
 ```
 2. **Advice** - what action is taken and when it should be applied.
+
 | **Advice Type** | **When it runs** |
 | :--- | :--- |
 | `@Before` | Before method |
