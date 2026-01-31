@@ -64,3 +64,14 @@ public void serviceMethods() {}
 * In Spring:
     * Happens at runtime
     * Uses proxies (JDK or CGLIB)
+
+#### **How Spring Boot AOP Works Internally** ####
+![Spring AOP internal working](https://docs.spring.io/spring-framework/docs/4.1.0.RC2/spring-framework-reference/html/images/tx.png)
+
+1. Spring scans beans
+2. Detects `@Aspect`
+3. Creates a proxy for matching beans
+4. Calls go through the proxy
+5. Advice executes → target method executes
+
+- Important: Spring AOP works only on Spring-managed beans.
