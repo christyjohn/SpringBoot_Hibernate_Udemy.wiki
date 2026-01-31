@@ -15,7 +15,7 @@ If you add these inside every service method, you get:
 👉 `**AOP cleanly separates these “cross-cutting concerns” from core business logic.**`
 
 **Core idea of AOP**
-` **Apply behavior to methods automatically, without modifying their code.** `
+`Apply behavior to methods automatically, without modifying their code.`
 
 #### Benefits of AOP ####
 * **Code for Aspect is defined in a single class**
